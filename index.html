@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page for Testing</title>
+    <style>
+      .required {
+        color: red;
+      }
+      .form-label {
+        display: block;
+        margin-top: 10px;
+      }
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 300px;
+      }
+      .form-section {
+        margin-bottom: 20px;
+      }
+      .button {
+        margin-right: 10px;
+      }
+      #output,
+      #alerts-output {
+        margin-top: 20px;
+        background: #f9f9f9;
+        padding: 10px;
+        border: 1px solid #ccc;
+        width: 60%;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 id="form-title">Page for Testing</h2>
+    <p><span class="required">*</span> required field.</p>
+
+    <form id="testForm">
+      <div class="form-section">
+        <label class="form-label" for="name"
+          >Name: <span class="required">*</span></label
+        >
+        <input type="text" id="name" name="name" class="form-input" required />
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="email"
+          >E-mail: <span class="required">*</span></label
+        >
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-input"
+          required
+        />
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="website">Website:</label>
+        <input type="url" id="website" name="website" class="form-input" />
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="comment">Comment:</label>
+        <textarea
+          id="comment"
+          name="comment"
+          rows="3"
+          class="form-textarea"
+        ></textarea>
+      </div>
+
+      <div class="form-section" id="gender-section">
+        <label class="form-label"
+          >Gender: <span class="required">*</span></label
+        >
+        <input type="radio" id="gender-female" name="gender" value="Female" />
+        <label for="gender-female">Female</label>
+        <input type="radio" id="gender-male" name="gender" value="Male" />
+        <label for="gender-male">Male</label>
+        <input type="radio" id="gender-other" name="gender" value="Other" />
+        <label for="gender-other">Other</label>
+      </div>
+
+      <div class="form-section" id="vehicle-section">
+        <label class="form-label">What do you have?</label>
+        <input type="checkbox" id="bike" name="vehicle" value="Bike" />
+        <label for="bike">Bike</label>
+        <input type="checkbox" id="car" name="vehicle" value="Car" checked />
+        <label for="car">Car</label>
+        <input type="checkbox" id="boat" name="vehicle" value="Boat" />
+        <label for="boat">Boat</label>
+        <input type="checkbox" id="horse" name="vehicle" value="Horse" />
+        <label for="horse">Horse</label>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="country"
+          >Country: <span class="required">*</span></label
+        >
+        <select id="country" name="country" class="form-select" required>
+          <option value="USA">USA</option>
+          <option value="India">India</option>
+          <option value="UK">UK</option>
+        </select>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="skill">Skill:</label>
+        <select id="skill" name="skill" class="form-select" size="5">
+          <option value="Quality Assurance">Quality Assurance</option>
+          <option value="Programming">Programming</option>
+          <option value="Database">Database</option>
+          <option value="Business Administration">
+            Business Administration
+          </option>
+        </select>
+      </div>
+
+      <button id="submitBtn" type="submit" class="button">Send</button>
+    </form>
+
+    <h3>Your Input:</h3>
+    <div id="output"></div>
+
+    <h4>Alerts</h4>
+    <button id="alertBtn" class="button">Alert me</button>
+    <button id="confirmBtn" class="button">Confirm me</button>
+    <button id="promptBtn" class="button">Prompt me</button>
+
+    <div id="alerts-output"></div>
+
+    <script>
+      // Form Submit Handler
+      document
+        .getElementById("testForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const website = document.getElementById("website").value;
+          const comment = document.getElementById("comment").value;
+
+          const gender =
+            document.querySelector('input[name="gender"]:checked')?.value ||
+            "Not selected";
+
+          const vehicles =
+            Array.from(
+              document.querySelectorAll('input[name="vehicle"]:checked')
+            )
+              .map((el) => el.value)
+              .join(", ") || "None";
+
+          const country = document.getElementById("country").value;
+          const skill = document.getElementById("skill").value;
+
+          const output = `
+        <strong>Name:</strong> ${name} <br>
+        <strong>Email:</strong> ${email} <br>
+        <strong>Website:</strong> ${website} <br>
+        <strong>Comment:</strong> ${comment} <br>
+        <strong>Gender:</strong> ${gender} <br>
+        <strong>Vehicles:</strong> ${vehicles} <br>
+        <strong>Country:</strong> ${country} <br>
+        <strong>Skill:</strong> ${skill}
+      `;
+
+          document.getElementById("output").innerHTML = output;
+        });
+
+      // Alert button
+      document
+        .getElementById("alertBtn")
+        .addEventListener("click", function () {
+          alert("Alert triggered!");
+          document.getElementById(
+            "alerts-output"
+          ).innerHTML = `<strong>alert()</strong> was triggered.`;
+        });
+
+      // Confirm button
+      document
+        .getElementById("confirmBtn")
+        .addEventListener("click", function () {
+          const result = confirm("Do you accept?");
+          document.getElementById(
+            "alerts-output"
+          ).innerHTML = `<strong>confirm()</strong>: ${
+            result ? "Accepted ✅" : "Cancelled ❌"
+          }`;
+        });
+
+      // Prompt button
+      document
+        .getElementById("promptBtn")
+        .addEventListener("click", function () {
+          const input = prompt("Enter something:");
+          if (input !== null) {
+            document.getElementById(
+              "alerts-output"
+            ).innerHTML = `<strong>prompt()</strong> input: ${input}`;
+          } else {
+            document.getElementById(
+              "alerts-output"
+            ).innerHTML = `<strong>prompt()</strong> was cancelled.`;
+          }
+        });
+    </script>
+  </body>
+</html>
